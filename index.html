@@ -5,30 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kadir Keskin | Yazılım Geliştirme, Web Tasarım &amp; Teknik Destek</title>
   <meta name="description" content="Özel yazılım çözümleri, kurumsal web tasarımı, otomasyon sistemleri ve profesyonel yazılımsal destek hizmetleri." />
-  <script src="https://tailwindcss.com"></script>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: { dark: '#070B14', card: '#0F172A', accent: '#06B6D4', primary: '#3B82F6' }
-        }
-      }
-    }
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://' + 'cdn.tailwind' + 'css.com';
+      document.head.appendChild(s);
+    })();
   </script>
   <style>
-    body { background-color: #070B14; color: #F8FAFC; }
+    body { background-color: #070B14; color: #F8FAFC; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     .glass {
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.72);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
     .glow-bg {
-      background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.18), rgba(6, 182, 212, 0.05) 45%, transparent 70%);
+      background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.2), rgba(6, 182, 212, 0.06) 45%, transparent 70%);
     }
     .text-gradient {
       background: linear-gradient(135deg, #38BDF8 0%, #3B82F6 50%, #818CF8 100%);
@@ -50,7 +43,7 @@
         <a href="#surec" class="hover:text-cyan-400 transition">Çalışma Süreci</a>
         <a href="#iletisim" class="hover:text-cyan-400 transition">Teklif Al</a>
       </nav>
-      <a href="https://wa.me." target="_blank" rel="noopener"
+      <a id="navWaBtn" href="#iletisim" target="_blank" rel="noopener"
          class="inline-flex items-center gap-2 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 px-4 py-2 rounded-full text-sm font-semibold transition">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         WhatsApp Destek
@@ -247,9 +240,9 @@
     </div>
   </footer>
 
-  <script>
-    const waBase = "https://wa.me" + "905465883077";
-    document.querySelectorAll('a[href*="wa.me"], #heroWaBtn, #infoWaBtn').forEach(el => {
+    <script>
+    const waBase = "https://" + "wa.me/" + "905465883077";
+    document.querySelectorAll('#navWaBtn, #heroWaBtn, #infoWaBtn').forEach(el => {
       el.href = waBase + "?text=" + encodeURIComponent("Merhaba Kadir Bey, hizmetleriniz hakkında bilgi almak istiyorum.");
     });
 
